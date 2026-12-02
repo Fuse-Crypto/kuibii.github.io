@@ -1,7 +1,7 @@
 import { getDefaultConfig } from "@rainbow-me/rainbowkit";
 import { rainbowWallet } from "@rainbow-me/rainbowkit/wallets";
 import { http } from "viem";
-import { fuse } from "viem/chains";
+import { fuse, mainnet } from "viem/chains";
 
 export const WALLET_OPTIONS = [
   { id: "rainbow", name: "Rainbow Wallet" },
@@ -120,8 +120,10 @@ export const walletConfig = getDefaultConfig({
   appName: "Kuibii",
   appDescription: "Token distributions and smart transactions",
   projectId: walletConnectProjectId,
-  chains: [fuse],
+  // Rainbow mobile can pair on Ethereum, then Kuibii checks the active network.
+  chains: [mainnet, fuse],
   transports: {
+    [mainnet.id]: http(),
     [fuse.id]: http(),
   },
   wallets: [
