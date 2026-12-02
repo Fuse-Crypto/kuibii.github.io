@@ -15,9 +15,7 @@ import "@rainbow-me/rainbowkit/styles.css";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
 import { AppHeader, ExperienceProvider } from "@/components/experience";
-import { WagmiProvider } from "wagmi";
 import { RainbowKitProvider, lightTheme } from "@rainbow-me/rainbowkit";
-import { walletConfig } from "@/lib/wallet";
 
 function NotFoundComponent() {
   return (
@@ -125,15 +123,13 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <WagmiProvider config={walletConfig}>
-        <RainbowKitProvider theme={lightTheme()} modalSize="compact">
-          <ExperienceProvider>
-            <AppHeader />
-            <main><Outlet /></main>
-            <Toaster />
-          </ExperienceProvider>
-        </RainbowKitProvider>
-      </WagmiProvider>
+      <RainbowKitProvider theme={lightTheme()} modalSize="compact">
+        <ExperienceProvider>
+          <AppHeader />
+          <main><Outlet /></main>
+          <Toaster />
+        </ExperienceProvider>
+      </RainbowKitProvider>
     </QueryClientProvider>
   );
 }

@@ -13,6 +13,7 @@
     "test": "node --test"
   },
   "overrides": {
+    "qr": "0.4.2",
     "rolldown": "1.2.1"
   },
   "dependencies": {
