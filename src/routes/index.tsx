@@ -263,6 +263,8 @@ function CreatePage() {
       <Section n="07" title={text("Simulation", "Pretend play 🔮")}>
         <TokenSimulator symbol={f.symbol || "TOKEN"} supply={f.total_supply} perRecipient={f.distribution_mode === "fixed" ? f.fixed_amount : (tiers[0]?.amount ?? 0)} vesting={vesting} conditionCount={conds.length} blueprint={util.blueprint} />
       </Section>
+        </>
+      )}
 
       {warnings.length > 0 && (
         <ul role="alert" className="mb-6 space-y-1 rounded-md border border-destructive/50 bg-destructive/10 p-4 text-sm text-destructive">
@@ -275,8 +277,6 @@ function CreatePage() {
         </p>
         <Button size="lg" aria-label="Launch distribution" disabled={busy || warnings.length > 0} onClick={submit}>{busy ? text("Launching…", "Preparing your treasure…") : text("Launch distribution →", "Launch Magic Coins ✨")}</Button>
       </div>
-        </>
-      )}
     </div>
   );
 }
