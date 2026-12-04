@@ -28,3 +28,13 @@ test("conditional distribution production view hides sections 02 through 07", ()
   assert.ok(source.indexOf("<Section n=\"02\"", productionGuard) > productionGuard);
   assert.ok(source.indexOf("<Section n=\"07\"", productionGuard) > productionGuard);
 });
+
+test("launch button stays visible in production", () => {
+  const source = readFileSync(new URL("../src/routes/index.tsx", import.meta.url), "utf8");
+  const productionGuard = source.indexOf("{!production && (");
+  const guardEnd = source.indexOf("</>\n      )}", productionGuard);
+  const launch = source.indexOf('aria-label="Launch distribution"');
+
+  assert.notEqual(launch, -1);
+  assert.ok(guardEnd !== -1 && launch > guardEnd, "Launch button must be outside the !production block");
+});
