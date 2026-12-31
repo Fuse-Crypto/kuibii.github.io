@@ -1,9 +1,7 @@
 import { berachain, berachainBepolia, fuse } from "viem/chains";
 
-// Same address on every chain: the contract is deployed with CREATE2.
-export const ERC20_FACTORY_ADDRESS = "0x9464351cAC0880D8D4aeb4F26A29DD6860b93E39" as const;
-
-export const ERC20_FACTORY_SOURCE_URL = `https://repo.sourcify.dev/122/${ERC20_FACTORY_ADDRESS}`;
+// Same address on every chain: contracts/src/ERC20Factory.sol is deployed with CREATE2.
+export const ERC20_FACTORY_ADDRESS = "0xF87A3734B1FAFc0cC2B648C7B6cF8a9A56158fBa" as const;
 
 export type Erc20Chain = {
   chain: typeof fuse | typeof berachain | typeof berachainBepolia;
@@ -13,7 +11,7 @@ export type Erc20Chain = {
 };
 
 export const ERC20_CHAINS: readonly Erc20Chain[] = [
-  { chain: fuse, testnet: false, deployed: true },
+  { chain: fuse, testnet: false, deployed: false },
   { chain: berachain, testnet: false, deployed: false },
   { chain: berachainBepolia, testnet: true, deployed: false },
 ];

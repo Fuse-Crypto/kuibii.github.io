@@ -1,0 +1,17 @@
+# Changing the compiler settings changes the bytecode, and so the CREATE2 address.
+[profile.default]
+src = "src"
+test = "test"
+out = "out"
+libs = ["node_modules"]
+remappings = [
+  "@openzeppelin/contracts/=node_modules/@openzeppelin/contracts/",
+  "forge-std/=node_modules/forge-std/src/",
+]
+solc = "0.8.28"
+auto_detect_solc = false
+evm_version = "shanghai"
+optimizer = true
+optimizer_runs = 200
+bytecode_hash = "none"
+cbor_metadata = false
