@@ -1,6 +1,6 @@
 # Kuibii
 
-**Live app**: [Kuibi.fun](https://kuibii.fun/)
+**Live app**: https://kuibii.fun/
 
 ## Development
 
